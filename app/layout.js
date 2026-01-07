@@ -1,5 +1,6 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Link from "next/link";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -22,7 +23,35 @@ export default function RootLayout({ children }) {
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        <header>This is header.</header>
+        <nav>
+          <Link href="/" className="font-bold underline">
+            {" "}
+            Home Page{" "}
+          </Link>{" "}
+          |
+          <Link href="/about" className="font-bold underline">
+            {" "}
+            About Page{" "}
+          </Link>{" "}
+          |
+          <Link href="/contact" className="font-bold underline">
+            {" "}
+            Contact Page{" "}
+          </Link>{" "}
+          |
+          <Link href="/post" className="font-bold underline">
+            {" "}
+            Post Page{" "}
+          </Link>{" "}
+          |
+          <Link href="/post/region" className="font-bold underline">
+            {" "}
+            Region Page{" "}
+          </Link>
+        </nav>
         {children}
+        <footer>This is footer.</footer>
       </body>
     </html>
   );
